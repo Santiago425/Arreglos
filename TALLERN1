@@ -1,0 +1,115 @@
+import tkinter as tk
+from tkinter import filedialog
+
+# 1. Listas
+materias = ["Matematicas", "Programacion", "Ingles", "Bases de Datos", "Redes"]
+
+estudiantes = [
+    ["Carlos", "Maria", "Juan"],
+    ["Laura", "Pedro", "Sofia"],
+    ["Andres", "Valentina", "Daniel"]
+]
+
+
+# Mostrar resultados
+def mostrar(texto):
+    resultado.delete("1.0", tk.END)
+    resultado.insert(tk.END, texto)
+
+
+# 1. Mostrar listas
+def punto1():
+    mostrar(f"Lista unidimensional:\n{materias}\n\n"
+            f"Lista bidimensional 3x3:\n{estudiantes}")
+
+
+# 2a. Segundo elemento
+def punto2a():
+    mostrar(f"Segundo elemento: {materias[1]}")
+
+
+# 2b. Segunda fila y segunda columna
+def punto2b():
+    mostrar(f"Elemento: {estudiantes[1][1]}")
+
+
+# 3a. Insertar en posicion 3
+def punto3a():
+    if "Estructura de Datos" not in materias:
+        materias.insert(2, "Estructura de Datos")
+    mostrar(f"Se inserto 'Estructura de Datos' en la posicion 3.\n\n{materias}")
+
+
+# 3b. Eliminar tercera fila y tercera columna
+def punto3b():
+    if len(estudiantes[2]) == 3:
+        estudiantes[2].pop(2)
+    mostrar(f"Se elimino la tercera fila y tercera columna.\n\n{estudiantes}")
+
+
+# 4a. Buscar Estructura de Datos
+def punto4a():
+    if "Estructura de Datos" in materias:
+        mostrar(f"Valor: Estructura de Datos\nIndice: {materias.index('Estructura de Datos')}")
+    else:
+        mostrar("Primero ejecuta el punto 3a.")
+
+
+# 4b. Buscar un valor en la segunda fila
+def punto4b():
+    valor = "Pedro"
+    if valor in estudiantes[1]:
+        mostrar(f"Valor: {valor}\nIndice: {estudiantes[1].index(valor)}")
+    else:
+        mostrar("El valor no esta en la segunda fila.")
+
+
+# Guardar resultado
+def guardar():
+    archivo = filedialog.asksaveasfilename(
+        defaultextension=".txt",
+        filetypes=[("Archivo de texto", "*.txt")]
+    )
+    if archivo:
+        with open(archivo, "w", encoding="utf-8") as f:
+            f.write(resultado.get("1.0", tk.END))
+
+
+# Ventana
+ventana = tk.Tk()
+ventana.title("Taller de Listas")
+ventana.geometry("600x650")
+
+tk.Label(ventana, text="TALLER DE LISTAS EN PYTHON",
+        font=("Arial", 18, "bold")).pack(pady=15)
+
+tk.Button(ventana, text="1. Mostrar listas", command=punto1, width=40).pack(pady=3)
+
+tk.Label(ventana, text="2. ACCESO A ELEMENTOS",
+        font=("Arial", 11, "bold")).pack(pady=8)
+tk.Button(ventana, text="2a. Segundo elemento", command=punto2a, width=40).pack(pady=3)
+tk.Button(ventana, text="2b. Segunda fila y segunda columna",
+        command=punto2b, width=40).pack(pady=3)
+
+tk.Label(ventana, text="3. INSERCION Y ELIMINACION",
+        font=("Arial", 11, "bold")).pack(pady=8)
+tk.Button(ventana, text="3a. Insertar Estructura de Datos",
+        command=punto3a, width=40).pack(pady=3)
+tk.Button(ventana, text="3b. Eliminar tercera fila y tercera columna",
+        command=punto3b, width=40).pack(pady=3)
+
+tk.Label(ventana, text="4. BUSQUEDA",
+        font=("Arial", 11, "bold")).pack(pady=8)
+tk.Button(ventana, text="4a. Buscar Estructura de Datos",
+command=punto4a, width=40).pack(pady=3)
+tk.Button(ventana, text="4b. Buscar Pedro en la segunda fila",
+command=punto4b, width=40).pack(pady=3)
+
+resultado = tk.Text(ventana, height=9, width=65)
+resultado.pack(pady=12)
+resultado.insert(tk.END, "Selecciona un punto del taller.")
+
+tk.Button(ventana, text="Guardar resultado",
+command=guardar, width=20).pack(pady=3)
+
+ventana.mainloop()
